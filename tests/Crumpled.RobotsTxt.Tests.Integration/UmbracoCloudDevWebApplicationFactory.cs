@@ -12,11 +12,7 @@ namespace Crumpled.RobotsTxt.Tests.Integration;
 public class UmbracoCloudDevWebApplicationFactory : WebApplicationFactory<Program>
 {
     private readonly string _dbPath;
-#if NET8_0
-    private static readonly string _seedDbPath = Path.Combine(AppContext.BaseDirectory, "Umbraco.seed.v13.sqlite.db");
-#else
     private static readonly string _seedDbPath = Path.Combine(AppContext.BaseDirectory, "Umbraco.seed.v17.sqlite.db");
-#endif
 
     public UmbracoCloudDevWebApplicationFactory()
     {

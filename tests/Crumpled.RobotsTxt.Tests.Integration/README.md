@@ -80,13 +80,12 @@ Tests configure different sites and rulesets:
 **Seed Database Optimization:**
 
 To minimize test execution time (~5-7 seconds vs ~25-30 seconds), the project includes pre-initialized SQLite databases that are committed to source control:
-- `Umbraco.seed.v13.sqlite.db` - Used by net8.0 tests (Umbraco v13)
-- `Umbraco.seed.v17.sqlite.db` - Used by net10.0 tests (Umbraco v17)
+- `Umbraco.seed.v17.sqlite.db` - Used by the Umbraco v17 tests
 
 These seed databases contain fully installed Umbraco instances, eliminating the 15-20 second installation time on every test run.
 
 The seed databases are:
-- Version-specific for Umbraco v13 and v17
+- Version-specific for Umbraco v17
 - Committed to the tests project for fast CI/CD execution
 - Automatically selected based on target framework (conditional compilation)
 - Copied to each test's temporary database location
@@ -102,9 +101,6 @@ The seed databases are:
 If the Umbraco schema changes or you need to regenerate the seed databases:
 
 ```bash
-# For Umbraco v13 (from TestSite13)
-Copy-Item "src\Crumpled.RobotsTxt.TestSite13\umbraco\Data\Umbraco.sqlite.db" "tests\Crumpled.RobotsTxt.Tests.Integration\Umbraco.seed.v13.sqlite.db"
-
 # For Umbraco v17 (from TestSite)
 Copy-Item "src\Crumpled.RobotsTxt.TestSite\umbraco\Data\Umbraco.sqlite.db" "tests\Crumpled.RobotsTxt.Tests.Integration\Umbraco.seed.v17.sqlite.db"
 ```

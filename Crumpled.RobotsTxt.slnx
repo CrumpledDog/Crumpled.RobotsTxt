@@ -10,7 +10,6 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="src/Crumpled.RobotsTxt.TestSite/Crumpled.RobotsTxt.TestSite.csproj" />
-  <Project Path="src/Crumpled.RobotsTxt.TestSite13/Crumpled.RobotsTxt.TestSite13.csproj" />
   <Project Path="src/Crumpled.RobotsTxt.TestSite18/Crumpled.RobotsTxt.TestSite18.csproj" />
   <Project Path="src/Crumpled.RobotsTxt.TestSite19/Crumpled.RobotsTxt.TestSite19.csproj" />
   <Project Path="src/Crumpled.RobotsTxt/Crumpled.RobotsTxt.csproj" />

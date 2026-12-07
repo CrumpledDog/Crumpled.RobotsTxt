@@ -1,11 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <StaticWebAssetBasePath>App_Plugins/Crumpled.RobotsTxt</StaticWebAssetBasePath>
     <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <!-- Multi-targeting packs from the outer build, where default globs do not exist, so pack items are listed explicitly -->
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
     <NoWarn>$(NoWarn);NU5118</NoWarn>
     <!-- Symbol file configuration -->
     <DebugType>portable</DebugType>
@@ -22,7 +24,7 @@
     <PackageId>Crumpled.RobotsTxt</PackageId>
     <Product>Crumpled.RobotsTxt</Product>
     <Title>Crumpled RobotsTxt</Title>
-    <Description>A flexible, configuration-driven robots.txt solution for Umbraco v13, v14, v15, v16, v17, v18 and v19 that protects your non-production environments from search engine indexing by default. Supports multi-site configurations, environment-aware rules, and flexible user-agent patterns with zero code setup.</Description>
+    <Description>A flexible, configuration-driven robots.txt solution for Umbraco v17, v18 and v19 that protects your non-production environments from search engine indexing by default. Supports multi-site configurations, environment-aware rules, and flexible user-agent patterns with zero code setup.</Description>
     <PackageTags>umbraco plugin package umbraco-marketplace robots.txt robots content signals cloudflare ai</PackageTags>
     <Company>Crumpled Dog and Umbraco Community</Company>
     <PackageIcon>crumpled-robots-txt.png</PackageIcon>
@@ -40,18 +42,38 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.103" PrivateAssets="All" />
-    <PackageReference Include="Umbraco.Cms.Web.Website" Version="13.0.0" />
+  </ItemGroup>
+
+  <!-- NuGet picks one build per target framework, so each is compiled against the lowest Umbraco
+       version on that framework: the net10.0 build serves Umbraco 17 and 18, the net11.0 build
+       serves Umbraco 19 and later. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Umbraco.Cms.Web.Website" Version="17.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Umbraco.Cms.Web.Website" Version="19.0.0-rc3" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Crumpled.RobotsTxt.Core\Crumpled.RobotsTxt.Core.csproj" PrivateAssets="All" />
   </ItemGroup>
 
-  <!-- Include Core library DLL and PDB in the NuGet package -->
-  <Target Name="IncludeCoreLibraryInPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="BuildOnlySettings;ResolveReferences">
+  <!-- Include Core library DLL and PDB in the NuGet package, once per target framework -->
+  <PropertyGroup>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);IncludeCoreLibraryInPackage</TargetsForTfmSpecificContentInPackage>
+    <TargetsForTfmSpecificDebugSymbolsInPackage>$(TargetsForTfmSpecificDebugSymbolsInPackage);IncludeCoreSymbolsInPackage</TargetsForTfmSpecificDebugSymbolsInPackage>
+  </PropertyGroup>
+
+  <Target Name="IncludeCoreLibraryInPackage" DependsOnTargets="ResolveReferences">
     <ItemGroup>
-      <None Include="$(OutputPath)Crumpled.RobotsTxt.Core.dll" Pack="true" PackagePath="lib\$(TargetFramework)" Visible="false" />
-      <_TargetPathsToSymbols Include="$(OutputPath)Crumpled.RobotsTxt.Core.pdb" TargetFramework="$(TargetFramework)" IsSymbolPackageItem="true" />
+      <TfmSpecificPackageFile Include="$(OutputPath)Crumpled.RobotsTxt.Core.dll" PackagePath="lib/$(TargetFramework)/" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="IncludeCoreSymbolsInPackage">
+    <ItemGroup>
+      <TfmSpecificDebugSymbolsFile Include="$(OutputPath)Crumpled.RobotsTxt.Core.pdb" TargetPath="/lib/$(TargetFramework)/" TargetFramework="$(TargetFramework)" />
     </ItemGroup>
   </Target>
 
@@ -62,11 +84,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="crumpled-robots-txt.png">
+    <None Include="crumpled-robots-txt.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Update="README.md">
+    <None Include="README.md">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
