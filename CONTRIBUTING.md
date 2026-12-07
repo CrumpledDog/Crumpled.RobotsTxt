@@ -22,42 +22,42 @@ All PRs must pass `dotnet format --verify-no-changes` in CI or they will be reje
 
 ## Branching Strategy
 
-This project uses Git Flow with version-specific branches. The current line is `v3`, which supports Umbraco 17 to 19.
+This project uses Git Flow with version-specific branches. The current line is `v4`, which supports Umbraco 17 to 19. The `v3` line (`develop/v3`, `release/v3`) is maintained for Umbraco 13 to 19.
 
 ### Main Branches
 
-- **`develop/v3`** - Main development branch (protected, default branch)
-- **`release/v3`** - Stable release branch for production releases (protected)
-- **`beta/v3`** - Beta releases (protected, created only once actually needed)
+- **`develop/v4`** - Main development branch (protected, default branch)
+- **`release/v4`** - Stable release branch for production releases (protected)
+- **`beta/v4`** - Beta releases (protected, created only once actually needed)
 
 ### Supporting Branches
 
-- **`feature/v3/<feature-name>`** - New features
-  - Branch from: `develop/v3`
-  - Merge back into: `develop/v3`
-  - Example: `feature/v3/add-thing`
+- **`feature/v4/<feature-name>`** - New features
+  - Branch from: `develop/v4`
+  - Merge back into: `develop/v4`
+  - Example: `feature/v4/add-thing`
 
-- **`hotfix/v3/<fix-name>`** - Urgent production fixes
-  - Branch from: `release/v3`
-  - Merge back into: `release/v3` and `develop/v3`
-  - Example: `hotfix/v3/fix-null-reference`
+- **`hotfix/v4/<fix-name>`** - Urgent production fixes
+  - Branch from: `release/v4`
+  - Merge back into: `release/v4` and `develop/v4`
+  - Example: `hotfix/v4/fix-null-reference`
 
 ### Branching Workflow
 
 ```bash
 # Create a feature branch
-git checkout develop/v3
-git pull origin develop/v3
-git checkout -b feature/v3/my-new-feature
+git checkout develop/v4
+git pull origin develop/v4
+git checkout -b feature/v4/my-new-feature
 
 # Work on your feature, commit regularly
 git add .
 git commit -m "feat: add new feature"
 
 # Push your branch
-git push -u origin feature/v3/my-new-feature
+git push -u origin feature/v4/my-new-feature
 
-# Create a pull request to develop/v3
+# Create a pull request to develop/v4
 ```
 
 ## Testing
