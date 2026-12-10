@@ -109,7 +109,7 @@ Copy-Item "src\Crumpled.RobotsTxt.TestSite\umbraco\Data\Umbraco.sqlite.db" "test
 
 These tests run automatically:
 
-- ✅ On every push to `develop/v3` branch (ci.yml)
+- ✅ On every push to `develop/v4` branch (ci.yml)
 - ✅ Before creating releases (release.yml)
 - ✅ Before publishing to NuGet
 

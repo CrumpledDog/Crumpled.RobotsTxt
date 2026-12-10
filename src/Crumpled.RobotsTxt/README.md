@@ -2,6 +2,16 @@
 
 A flexible, configuration-driven robots.txt solution for **Umbraco v17, v18 & v19** that protects your non-production environments from search engine indexing by default, while giving you granular control over crawling rules across multiple sites and environments.
 
+## Compatibility
+
+| Umbraco | .NET |
+|---------|------|
+| v17 | .NET 10 |
+| v18 | .NET 10 |
+| v19 | .NET 11 |
+
+Sites on Umbraco v13 to v16 should stay on the 3.x releases of this package.
+
 ## Key Features
 
 - **🛡️ Safe by Default** - Blocks all bots by default to prevent accidental indexing of development, staging, or preview environments

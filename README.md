@@ -4,7 +4,7 @@ A flexible, configuration-driven robots.txt solution for **Umbraco v17, v18 & v1
 
 <img src="crumpled-robots-txt.svg" width="150" />
 
-[![Build Status](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml/badge.svg?branch=develop/v3)](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/v/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/) [![NuGet Downloads](https://img.shields.io/nuget/dt/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/)
+[![Build Status](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml/badge.svg?branch=develop/v4)](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/v/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/) [![NuGet Downloads](https://img.shields.io/nuget/dt/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/)
 
 ## Repository Structure
 
@@ -43,7 +43,7 @@ dotnet add package Crumpled.RobotsTxt
 
 **[Crumpled.RobotsTxt.TestSite18](src/Crumpled.RobotsTxt.TestSite18/)** - Umbraco v18 test site
 
-**[Crumpled.RobotsTxt.TestSite19](src/Crumpled.RobotsTxt.TestSite19/)** - Umbraco v19 test site (.NET 11, 19.0.0-rc3)
+**[Crumpled.RobotsTxt.TestSite19](src/Crumpled.RobotsTxt.TestSite19/)** - Umbraco v19 test site (.NET 11, 19.0.0)
 
 ### Launch Profiles
 
@@ -111,10 +111,10 @@ This project uses [semantic-release](https://semantic-release.gitbook.io/) for a
 
 | Branch Pattern | Prerelease Tag | Version Example | Purpose |
 |---------------|----------------|-----------------|---------|
-| `release/v3` | None | `3.1.0` | Stable production releases |
-| `develop/v3` | `alpha` | `3.1.0-alpha.1` | Integration branch for next release |
-| `feature/v3/**` | `feature.alpha` | `3.1.0-feature.alpha.1` | New features in development |
-| `hotfix/v3/**` | `hotfix.alpha` | `3.1.0-hotfix.alpha.1` | Bug fixes for next release |
+| `release/v4` | None | `4.0.0` | Stable production releases |
+| `develop/v4` | `alpha` | `4.0.0-alpha.1` | Integration branch for next release |
+| `feature/v4/**` | `feature.alpha` | `4.0.0-feature.alpha.1` | New features in development |
+| `hotfix/v4/**` | `hotfix.alpha` | `4.0.0-hotfix.alpha.1` | Bug fixes for next release |
 
 ### Commit Convention
 
@@ -151,27 +151,27 @@ feat!: change configuration schema (breaking change)
 ### Release Workflow
 
 1. **Feature Development**
-   - Branch from: `develop/v3`
-   - Create branch: `feature/v3/my-feature` 
+   - Branch from: `develop/v4`
+   - Create branch: `feature/v4/my-feature` 
    - Make commits using conventional format
-   - Push to trigger CI - creates feature prerelease (e.g., `3.1.0-feature.alpha.1`)
-   - Merge back to: `develop/v3`
+   - Push to trigger CI - creates feature prerelease (e.g., `4.0.0-feature.alpha.1`)
+   - Merge back to: `develop/v4`
 
 2. **Hotfixes**
-   - Branch from: `release/v3`
-   - Create branch: `hotfix/v3/fix-description`
+   - Branch from: `release/v4`
+   - Create branch: `hotfix/v4/fix-description`
    - Make commits using conventional format
-   - Push to trigger CI - creates hotfix prerelease (e.g., `3.1.0-hotfix.alpha.1`)
-   - Merge to: `release/v3` and `develop/v3`
+   - Push to trigger CI - creates hotfix prerelease (e.g., `4.0.0-hotfix.alpha.1`)
+   - Merge to: `release/v4` and `develop/v4`
 
 3. **Integration**
-   - Merge feature/hotfix branches into `develop/v3`
-   - Creates alpha prerelease (e.g., `3.1.0-alpha.1`)
+   - Merge feature/hotfix branches into `develop/v4`
+   - Creates alpha prerelease (e.g., `4.0.0-alpha.1`)
    - Use for testing integrated features
 
 4. **Stable Release**
-   - Merge `develop/v3` into `release/v3`
-   - Creates stable version (e.g., `3.1.0`)
+   - Merge `develop/v4` into `release/v4`
+   - Creates stable version (e.g., `4.0.0`)
 
 ### CI/CD Pipeline
 
@@ -183,7 +183,7 @@ All branches trigger the CI workflow which:
 5. Publishes to NuGet (on successful build)
 ## Requirements
 
-- Umbraco v17, v18 or v19 (.NET 10 for v17 and v18, .NET 11 for v19)
+- Umbraco v17, v18 or v19 (.NET 10 for v17 and v18, .NET 11 for v19). Sites on Umbraco v13 to v16 should stay on the 3.x releases.
 - The .NET SDK pinned in [global.json](global.json) to build this repository
 
 ## Contributing
