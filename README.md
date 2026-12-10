@@ -1,10 +1,10 @@
 # Crumpled.RobotsTxt
 
-A flexible, configuration-driven robots.txt solution for **Umbraco v13, v14, v15, v16, v17 & v18**
+A flexible, configuration-driven robots.txt solution for **Umbraco v17, v18 & v19**
 
 <img src="crumpled-robots-txt.svg" width="150" />
 
-[![Build Status](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml/badge.svg?branch=develop/v3)](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/v/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/) [![NuGet Downloads](https://img.shields.io/nuget/dt/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/)
+[![Build Status](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml/badge.svg?branch=develop/v4)](https://github.com/CrumpledDog/Crumpled.RobotsTxt/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/v/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/) [![NuGet Downloads](https://img.shields.io/nuget/dt/Crumpled.RobotsTxt.svg)](https://www.nuget.org/packages/Crumpled.RobotsTxt/)
 
 ## Repository Structure
 
@@ -13,9 +13,9 @@ This repository contains:
 - **[Crumpled.RobotsTxt](src/Crumpled.RobotsTxt/)** - Main Umbraco package for managing robots.txt configuration ([README](src/Crumpled.RobotsTxt/README.md))
 - **[Crumpled.RobotsTxt.Core](src/Crumpled.RobotsTxt.Core/)** - Internal ASP.NET Core robots.txt middleware implementation
 - **[Crumpled.RobotsTxt.TestSite](src/Crumpled.RobotsTxt.TestSite/)** - Test Umbraco site for development (Umbraco v17.*)
-- **[Crumpled.RobotsTxt.TestSite13](src/Crumpled.RobotsTxt.TestSite13/)** - Test Umbraco site for v13 compatibility
 - **[Crumpled.RobotsTxt.TestSite18](src/Crumpled.RobotsTxt.TestSite18/)** - Test Umbraco site for v18 compatibility
-- **[Crumpled.RobotsTxt.Tests.Integration](tests/Crumpled.RobotsTxt.Tests.Integration/)** / **[Tests.Integration.V18](tests/Crumpled.RobotsTxt.Tests.Integration.V18/)** - Integration tests (Umbraco v13 and v17 / v18)
+- **[Crumpled.RobotsTxt.TestSite19](src/Crumpled.RobotsTxt.TestSite19/)** - Test Umbraco site for v19 compatibility
+- **[Crumpled.RobotsTxt.Tests.Integration](tests/Crumpled.RobotsTxt.Tests.Integration/)** / **[Tests.Integration.V18](tests/Crumpled.RobotsTxt.Tests.Integration.V18/)** / **[Tests.Integration.V19](tests/Crumpled.RobotsTxt.Tests.Integration.V19/)** - Integration tests (Umbraco v17 / v18 / v19)
 
 ## Installation
 
@@ -41,9 +41,9 @@ dotnet add package Crumpled.RobotsTxt
 
 **[Crumpled.RobotsTxt.TestSite](src/Crumpled.RobotsTxt.TestSite/)** - Umbraco v17 test site with unattended installation. Credentials (not that you really need them) are set in [appsettings.Development.json](src/Crumpled.RobotsTxt.TestSite/appsettings.Development.json)
 
-**[Crumpled.RobotsTxt.TestSite13](src/Crumpled.RobotsTxt.TestSite13/)** - Umbraco v13 test site for backward compatibility testing
-
 **[Crumpled.RobotsTxt.TestSite18](src/Crumpled.RobotsTxt.TestSite18/)** - Umbraco v18 test site
+
+**[Crumpled.RobotsTxt.TestSite19](src/Crumpled.RobotsTxt.TestSite19/)** - Umbraco v19 test site (.NET 11, 19.0.0)
 
 ### Launch Profiles
 
@@ -84,11 +84,6 @@ dotnet run --project src/Crumpled.RobotsTxt.TestSite --launch-profile Crumpled.R
 dotnet run --project src/Crumpled.RobotsTxt.TestSite --launch-profile Crumpled.RobotsTxt.TestSiteDevCloud
 ```
 
-Run the Umbraco v13 test site:
-```bash
-dotnet run --project src/Crumpled.RobotsTxt.TestSite13
-```
-
 ### Testing Semantic Release
 
 To test semantic-release configuration locally without actually publishing:
@@ -116,10 +111,10 @@ This project uses [semantic-release](https://semantic-release.gitbook.io/) for a
 
 | Branch Pattern | Prerelease Tag | Version Example | Purpose |
 |---------------|----------------|-----------------|---------|
-| `release/v3` | None | `3.1.0` | Stable production releases |
-| `develop/v3` | `alpha` | `3.1.0-alpha.1` | Integration branch for next release |
-| `feature/v3/**` | `feature.alpha` | `3.1.0-feature.alpha.1` | New features in development |
-| `hotfix/v3/**` | `hotfix.alpha` | `3.1.0-hotfix.alpha.1` | Bug fixes for next release |
+| `release/v4` | None | `4.0.0` | Stable production releases |
+| `develop/v4` | `alpha` | `4.0.0-alpha.1` | Integration branch for next release |
+| `feature/v4/**` | `feature.alpha` | `4.0.0-feature.alpha.1` | New features in development |
+| `hotfix/v4/**` | `hotfix.alpha` | `4.0.0-hotfix.alpha.1` | Bug fixes for next release |
 
 ### Commit Convention
 
@@ -156,39 +151,39 @@ feat!: change configuration schema (breaking change)
 ### Release Workflow
 
 1. **Feature Development**
-   - Branch from: `develop/v3`
-   - Create branch: `feature/v3/my-feature` 
+   - Branch from: `develop/v4`
+   - Create branch: `feature/v4/my-feature` 
    - Make commits using conventional format
-   - Push to trigger CI - creates feature prerelease (e.g., `3.1.0-feature.alpha.1`)
-   - Merge back to: `develop/v3`
+   - Push to trigger CI - creates feature prerelease (e.g., `4.0.0-feature.alpha.1`)
+   - Merge back to: `develop/v4`
 
 2. **Hotfixes**
-   - Branch from: `release/v3`
-   - Create branch: `hotfix/v3/fix-description`
+   - Branch from: `release/v4`
+   - Create branch: `hotfix/v4/fix-description`
    - Make commits using conventional format
-   - Push to trigger CI - creates hotfix prerelease (e.g., `3.1.0-hotfix.alpha.1`)
-   - Merge to: `release/v3` and `develop/v3`
+   - Push to trigger CI - creates hotfix prerelease (e.g., `4.0.0-hotfix.alpha.1`)
+   - Merge to: `release/v4` and `develop/v4`
 
 3. **Integration**
-   - Merge feature/hotfix branches into `develop/v3`
-   - Creates alpha prerelease (e.g., `3.1.0-alpha.1`)
+   - Merge feature/hotfix branches into `develop/v4`
+   - Creates alpha prerelease (e.g., `4.0.0-alpha.1`)
    - Use for testing integrated features
 
 4. **Stable Release**
-   - Merge `develop/v3` into `release/v3`
-   - Creates stable version (e.g., `3.1.0`)
+   - Merge `develop/v4` into `release/v4`
+   - Creates stable version (e.g., `4.0.0`)
 
 ### CI/CD Pipeline
 
 All branches trigger the CI workflow which:
 1. Builds the solution
-2. Runs integration tests (net8.0 and net10.0)
+2. Runs integration tests (Umbraco v17 on net10.0, v18 on net10.0, v19 on net11.0)
 3. Determines version using semantic-release
 4. Packs NuGet package with calculated version
 5. Publishes to NuGet (on successful build)
 ## Requirements
 
-- Umbraco v13, v14, v15, v16, v17 or v18
+- Umbraco v17, v18 or v19 (.NET 10 for v17 and v18, .NET 11 for v19). Sites on Umbraco v13 to v16 should stay on the 3.x releases.
 - The .NET SDK pinned in [global.json](global.json) to build this repository
 
 ## Contributing
