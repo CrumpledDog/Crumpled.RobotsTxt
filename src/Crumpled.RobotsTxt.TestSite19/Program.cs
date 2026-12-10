@@ -29,5 +29,5 @@ app.UseUmbraco()
 
 await app.RunAsync();
 
-// Expose Program class for WebApplicationFactory integration tests
+// Make Program class accessible to test projects
 public partial class Program { }

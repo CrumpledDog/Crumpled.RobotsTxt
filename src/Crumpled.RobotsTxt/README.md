@@ -1,6 +1,21 @@
 # Crumpled.RobotsTxt
 
-A flexible, configuration-driven robots.txt solution for **Umbraco v13, v14, v15, v16 & v17** that protects your non-production environments from search engine indexing by default, while giving you granular control over crawling rules across multiple sites and environments.
+A flexible, configuration-driven robots.txt solution for **Umbraco v17, v18 & v19** that protects your non-production environments from search engine indexing by default, while giving you granular control over crawling rules across multiple sites and environments.
+
+## Compatibility
+
+| Umbraco | .NET | Package version |
+|---------|------|-----------------|
+| v13 to v16 | .NET 8 or 9 | 3.x only |
+| v17 | .NET 10 | 3.x or 4.x |
+| v18 | .NET 10 | 3.x or 4.x |
+| v19 | .NET 11 | 4.x |
+
+Version 4 drops support for Umbraco v13 to v16 and for .NET 8 and 9, because it only ships .NET 10 and .NET 11 builds. Nothing else changed, so there are no configuration or behaviour differences between 3.x and 4.x.
+
+- **Umbraco v13 to v16:** stay on the 3.x releases. Version 4 cannot be installed on .NET 8 or 9.
+- **Umbraco v17 and v18:** you can stay on 3.x or upgrade to 4.x. Upgrading is just a package version bump.
+- **Umbraco v19:** use 4.x.
 
 ## Key Features
 

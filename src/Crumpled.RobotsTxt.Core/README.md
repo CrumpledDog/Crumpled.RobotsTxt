@@ -35,7 +35,7 @@ app.UseRobotsTxt();
 
 ### Content Signals Support
 
-> **Available in v3.1.0+ (currently in beta)**
+> **Available in v3.1.0+**
 
 Add Content Signals ([contentsignals.org](https://contentsignals.org/)) to control AI training and content usage:
 
