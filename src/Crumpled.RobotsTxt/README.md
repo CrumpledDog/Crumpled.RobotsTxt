@@ -4,13 +4,18 @@ A flexible, configuration-driven robots.txt solution for **Umbraco v17, v18 & v1
 
 ## Compatibility
 
-| Umbraco | .NET |
-|---------|------|
-| v17 | .NET 10 |
-| v18 | .NET 10 |
-| v19 | .NET 11 |
+| Umbraco | .NET | Package version |
+|---------|------|-----------------|
+| v13 to v16 | .NET 8 or 9 | 3.x only |
+| v17 | .NET 10 | 3.x or 4.x |
+| v18 | .NET 10 | 3.x or 4.x |
+| v19 | .NET 11 | 4.x |
 
-Sites on Umbraco v13 to v16 should stay on the 3.x releases of this package.
+Version 4 drops support for Umbraco v13 to v16 and for .NET 8 and 9, because it only ships .NET 10 and .NET 11 builds. Nothing else changed, so there are no configuration or behaviour differences between 3.x and 4.x.
+
+- **Umbraco v13 to v16:** stay on the 3.x releases. Version 4 cannot be installed on .NET 8 or 9.
+- **Umbraco v17 and v18:** you can stay on 3.x or upgrade to 4.x. Upgrading is just a package version bump.
+- **Umbraco v19:** use 4.x.
 
 ## Key Features
 

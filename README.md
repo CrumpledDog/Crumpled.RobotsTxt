@@ -183,7 +183,8 @@ All branches trigger the CI workflow which:
 5. Publishes to NuGet (on successful build)
 ## Requirements
 
-- Umbraco v17, v18 or v19 (.NET 10 for v17 and v18, .NET 11 for v19). Sites on Umbraco v13 to v16 should stay on the 3.x releases.
+- Umbraco v17, v18 or v19 (.NET 10 for v17 and v18, .NET 11 for v19)
+- Sites on Umbraco v13 to v16 must stay on the 3.x releases, which support Umbraco v13 to v18. Sites on v17 or v18 can upgrade from 3.x to 4.x with just a package version bump. See the [package README](src/Crumpled.RobotsTxt/README.md#compatibility) for the full table.
 - The .NET SDK pinned in [global.json](global.json) to build this repository
 
 ## Contributing
